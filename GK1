@@ -1,0 +1,35 @@
+-- LocalScript inside StarterPlayerScripts
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoidRoot = character:WaitForChild("HumanoidRootPart")
+
+-- Create hitbox
+local hitbox = Instance.new("Part")
+hitbox.Size = Vector3.new(50, 50, 50) -- Massive size
+hitbox.Transparency = 0.5
+hitbox.Anchored = true
+hitbox.CanCollide = false
+hitbox.Color = Color3.fromRGB(255, 0, 0)
+hitbox.Parent = workspace
+
+-- Update hitbox position around you
+game:GetService("RunService").RenderStepped:Connect(function()
+    if character and humanoidRoot then
+        hitbox.Position = humanoidRoot.Position
+    end
+end)
+
+-- Optional: test ball reach (SLS)
+local function checkBallReach()
+    for _, ball in pairs(workspace:GetChildren()) do
+        if ball.Name == "Ball" then
+            local distance = (ball.Position - humanoidRoot.Position).Magnitude
+            if distance <= 50 then -- Massive reach
+                print("Ball is in reach!") -- Replace with your test action
+            end
+        end
+    end
+end
+
+game:GetService("RunService").RenderStepped:Connect(checkBallReach)
